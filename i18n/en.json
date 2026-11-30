@@ -1,13 +1,15 @@
 {
   "hero.greeting": "Hi, I'm ",
-  "hero.roleLabel": "Implementation & Solutions Engineer",
+  "hero.roleLabel": "Software & Solutions Engineer",
   "hero.title": "Where people, product and technology meet",
-  "hero.subtitle": "I've spent 4+ years building and shipping B2B and B2B2C products for enterprise clients. The part I enjoy most is figuring out what actually needs solving, getting the right people talking, and writing the code myself when that's what it takes. I also bring years of sales and teaching, and I've pitched products to investors.",
+  "hero.subtitle1": "I've been building software for startups since 2021. I love understanding the real problems behind technical challenges and finding the right solutions.",
+  "hero.subtitle2": "My experience ranges from writing code to pitching to investors, working across three languages. Along the way, I've also worked in sales and teaching, which has shaped how I communicate, collaborate, and approach problems.",
+  "hero.subtitle3": "I'm now looking for my next challenge, somewhere I can bring all of these experiences together.",
   "hero.cta.caseStudies": "See Impact Stories",
   "hero.cta.cv": "Download CV",
   "hero.cta.contact": "Get in Touch",
   "hero.cta.diveDeeper": "Let's dive deeper",
-  
+
   "nav.home": "Home",
   "nav.about": "About",
   "nav.experience": "Experience",
@@ -15,7 +17,7 @@
   "nav.skills": "Skills",
   "nav.passions": "Passions",
   "nav.contact": "Contact",
-  
+
   "about.title": "About me",
   "about.headline": "I like making complicated things easier to use.",
   "about.body1": "Teaching scuba in three languages taught me to explain one thing at a time, see what clicked, and adjust.",
@@ -41,7 +43,7 @@
   "about.highlight3.desc": "Teaching diving and skiing gave me habits I still use when I explain something technical: start simple, check that it landed, adjust.",
   "about.highlight4.title": "Sales and pitching",
   "about.highlight4.desc": "I've pitched products to investors and potential clients at industry events. Knowing how the product works makes those conversations a lot easier.",
-  
+
   "experience.title": "Work experience",
   "experience.description": "Where I've worked and what changed because of it",
   "experience.heading": "How my work evolved",
@@ -58,7 +60,7 @@
   "experience.present": "Present",
   "experience.fullTime": "Full-time",
   "experience.remote": "Remote",
-  
+
   "experience.hive.role": "Full-stack Engineer (Frontend Lead)",
   "experience.hive.duration": "Feb 2023–Dec 2025",
   "experience.hive.period": "2 yrs 10 mos",
@@ -66,7 +68,7 @@
   "experience.hive.achievement2": "Pitched the product to investors and potential clients at industry events.",
   "experience.hive.achievement3": "In my first six months, built a client's energy-consumption mobile app on my own, from requirements to production. Users could check their usage by hour, day, week and month.",
   "experience.hive.achievement4": "Built the whitelabel platform (React, Ionic/Capacitor, Nx) that took Hivepower from 1 to 5+ enterprise clients. With configurable themes, feature flags and i18n, launching a new client became a configuration job instead of a rebuild, and about 5× faster.",
-  
+
   "experience.clearmix.role": "Frontend Engineer",
   "experience.clearmix.duration": "Jul 2021–Dec 2022",
   "experience.clearmix.period": "1 yr 6 mos",
@@ -74,27 +76,29 @@
   "experience.clearmix.achievement2": "Co-built ClearMix Intros, a personalized video feature meant to bring in new customers through the product itself.",
   "experience.clearmix.achievement3": "Worked with the backend team to integrate REST APIs across the platform.",
   "experience.clearmix.achievement4": "Reviewed teammates' code and wrote unit tests for client-facing features.",
-  
+
   "caseStudies.title": "Case studies",
   "caseStudies.description": "A closer look at a few technical problems I led, and how they turned out",
   "caseStudies.viewFullAudit": "View Full Audit",
-  
+
   "caseStudies.nx.title": "Nx monorepo audit",
   "caseStudies.nx.subtitle": "A full review of a large monorepo, plus a plan to clean it up.",
   "caseStudies.nx.problem": "200+ projects, inconsistent patterns and circular dependencies",
   "caseStudies.nx.actions": "Audited the architecture, wrote a migration plan and set rules for how the repo should grow",
   "caseStudies.nx.impact": "50% faster builds, a better developer experience, and a structure that works for 20+ developers",
-  
+
   "caseStudies.charts.title": "Stabilizing charts and haptics",
   "caseStudies.charts.subtitle": "Fixed the performance problems in our real-time data charts.",
   "caseStudies.charts.problem": "The chart library crashed, leaked memory and felt sluggish on mobile",
   "caseStudies.charts.actions": "Profiled performance, optimized rendering and added haptic feedback",
   "caseStudies.charts.impact": "No more crashes, 60fps on mobile and better user satisfaction scores",
-  
+
   "caseStudies.labels.problem": "Problem",
   "caseStudies.labels.actions": "Actions",
   "caseStudies.labels.impact": "Impact",
 
+  "caseStudies.modal.label": "Case study",
+  "caseStudies.modal.close": "Close",
   "caseStudies.readMore": "Read case study",
   "caseStudies.readFullAudit": "Read the full audit",
   "caseStudies.hive.kicker": "Hivepower · Whitelabel platform",
@@ -141,7 +145,37 @@
   "caseStudies.bilingue.detail.why": "Each service has its own page in every language, so someone arriving from a tutoring campaign can land directly on the coaching offer, in their language, without going through proofreading first. An existing editing client who comes in through the homepage still sees both services side by side and reaches proofreading in one click.",
   "caseStudies.bilingue.detail.statusTitle": "Where it stands",
   "caseStudies.bilingue.detail.status": "The working preview demonstrates the service structure and the multilingual navigation. It's a preview, not a launched site, so there are no business results to report yet.",
-  
+
+  "caseStudies.nx.detail.g1.title": "Architecture & Structure",
+  "caseStudies.nx.detail.g1.i1": "Atomic Design principles existed but weren't consistently applied",
+  "caseStudies.nx.detail.g1.i2": "Components were duplicated instead of reused through flexible props or composition",
+  "caseStudies.nx.detail.g1.i3": "Obsolete React Context providers coexisted with Redux, creating confusion",
+  "caseStudies.nx.detail.g1.i4": "Global variables were used inside React components, causing unpredictable behavior",
+  "caseStudies.nx.detail.g1.i5": "The factory component was misplaced under templates and lacked type safety, using string literals and `JSON.stringify()` for prop passing",
+  "caseStudies.nx.detail.g2.title": "Code Quality & React Practices",
+  "caseStudies.nx.detail.g2.i1": "Misuse of React hooks (`useEffect` without deps, unnecessary `useMemo`/`useCallback`)",
+  "caseStudies.nx.detail.g2.i2": "Overuse of `React.memo` with deep comparisons",
+  "caseStudies.nx.detail.g2.i3": "Unsafe prop spreading (`{...(props.data as any)}`) and missing TypeScript types",
+  "caseStudies.nx.detail.g2.i4": "Full reloads triggered via `window.location.href` instead of React Router navigation",
+  "caseStudies.nx.detail.g3.title": "Hygiene & Maintenance",
+  "caseStudies.nx.detail.g3.i1": "Obsolete components and unused folders remained in the repo",
+  "caseStudies.nx.detail.g3.i2": "Poor file organization: pages inside organisms, inconsistent naming (forgot-password, ForgottenPassword)",
+  "caseStudies.nx.detail.g3.i3": "Residual legacy code (white-labeling features, modal duplicates)",
+  "caseStudies.nx.detail.g4.title": "Collaboration Issues",
+  "caseStudies.nx.detail.g4.i1": "No code review system or architectural oversight",
+  "caseStudies.nx.detail.g4.i2": "Team reworks occurred without alignment, causing merge conflicts and duplicated work",
+  "caseStudies.nx.detail.action1": "**Refactor & Consolidate:** Merge duplicate components and enforce Atomic Design consistency",
+  "caseStudies.nx.detail.action2": "**Improve Typing:** Replace `any` types with clear interfaces; enable strict TS rules",
+  "caseStudies.nx.detail.action3": "**Clean Up Architecture:** Move factory to a neutral utils folder; use a typed registry pattern with discriminated unions",
+  "caseStudies.nx.detail.action4": "**Split Core Logic:** Break `App.tsx` into smaller hooks (auth, SSL setup, theming, etc.)",
+  "caseStudies.nx.detail.action5": "**Standardize Routing:** Use `useNavigate()` for internal navigation; reserve `window.location` for external redirects",
+  "caseStudies.nx.detail.action6": "**Remove Dead Code:** Delete obsolete modals, contexts, and duplicated page folders",
+  "caseStudies.nx.detail.action7": "**Introduce Governance:** Add a PR checklist, define ownership for structural decisions, and require team syncs before large-scale refactors",
+  "caseStudies.nx.detail.impact1": "Reduced component duplication by ≈40% through shared libraries",
+  "caseStudies.nx.detail.impact2": "Improved type safety and stability across web and mobile builds",
+  "caseStudies.nx.detail.impact3": "Established a clear component hierarchy (atoms → molecules → organisms → templates)",
+  "caseStudies.nx.detail.impact4": "Reduced merge conflicts and increased code review participation",
+  "caseStudies.nx.detail.impact5": "Provided a technical foundation for future scalability and performance improvements",
   "caseStudies.modal.context": "Context",
   "caseStudies.modal.contextText": "I audited a shared Nx monorepo that held several React web and mobile apps. I was looking for architectural inconsistencies and duplicated code, and I wanted to leave the teams with clear standards for reuse and type safety.",
   "caseStudies.modal.keyFindings": "Key Findings",
@@ -149,7 +183,7 @@
   "caseStudies.modal.impact": "Impact",
   "caseStudies.modal.takeaway": "Takeaway",
   "caseStudies.modal.takeawayText": "My main lesson: most of the mess came from people working without a shared plan, more than from the code itself. Once the team agreed on a structure and started reviewing each other's work, merge conflicts dropped and everyone could move faster.",
-  
+
   "skills.title": "Skills",
   "skills.heading": "From first conversation to launch",
   "skills.stage1.title": "Understand the problem",
@@ -176,7 +210,7 @@
   "skills.infra.subtitle": "Docker, GCP, Kubernetes, Git, Jest, Cypress, Figma, AI-assisted development (Cursor, Claude Code).",
   "skills.languages.title": "Languages",
   "skills.languages.content": "Spanish (native) · English (bilingual, C2) · French (intermediate, B1)",
-  
+
   "passions.title": "Beyond work",
   "passions.lifting.copy": "I qualified for the 2026 Swiss National Weightlifting Championship.",
   "passions.video.label": "Video: my snatch at training, 10 seconds",
@@ -197,7 +231,7 @@
   "passions.lifting.desc": "I qualified for the 2026 Swiss National Weightlifting Championship. Most of it is showing up and training on the days you don't feel like it.",
   "passions.panchin": "Panchin",
   "passions.panchin.desc": "My favorite companion",
-  
+
   "contact.title": "Get in touch",
   "contact.emailMe": "Email me",
   "contact.formLabel": "Contact form",
@@ -217,18 +251,18 @@
   "contact.namePlaceholder": "Your name",
   "contact.emailPlaceholder": "your.email@example.com",
   "contact.messagePlaceholder": "Tell me about the role or project",
-  
+
   "footer.designedBy": "Designed & built by Melina Zellweger",
   "footer.builtWith": "Built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui",
   "footer.rights": "All rights reserved.",
-  
+
   "common.loading": "Loading...",
   "common.error": "Error",
   "common.learnMore": "Learn More",
   "common.viewProject": "View Project",
   "common.liveDemo": "Live Demo",
   "common.sourceCode": "Source Code",
-  
+
   "depthMeter.depth": "Depth",
   "depthMeter.surface": "Surface"
 }

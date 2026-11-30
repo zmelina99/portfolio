@@ -1,8 +1,8 @@
 "use client"
 
 import { useCallback, useState, type ReactNode } from "react"
-import { ArrowRight } from "lucide-react"
-import { Modal } from "@/components/ui/modal"
+import { ArrowRight, Rocket, TrendingUp } from "lucide-react"
+import { Modal, type ModalMetric } from "@/components/ui/modal"
 import { useLanguage } from "@/components/lang/LanguageProvider"
 import WhitelabelMockup from "@/components/case-studies/WhitelabelMockup"
 import ResponsiveChart from "@/components/case-studies/ResponsiveChart"
@@ -12,11 +12,48 @@ import { BilingueDetails, ChartsDetails, HiveDetails, NxDetails } from "@/compon
 
 type StudyId = "hive" | "charts" | "nx" | "bilingue"
 
-const DETAILS: Record<StudyId, { titleKey: string; Body: () => ReactNode }> = {
-  hive: { titleKey: "caseStudies.hive.title", Body: HiveDetails },
-  charts: { titleKey: "caseStudies.charts.title", Body: ChartsDetails },
-  nx: { titleKey: "caseStudies.nx.title", Body: NxDetails },
-  bilingue: { titleKey: "caseStudies.bilingue.title", Body: BilingueDetails },
+const DETAILS: Record<
+  StudyId,
+  {
+    titleKey: string
+    Body: () => ReactNode
+    tags: string[]
+    /** Only results that already exist in the translations; no invented numbers */
+    metrics?: { icon: ReactNode; labelKey: string; valueKey: string }[]
+  }
+> = {
+  hive: {
+    titleKey: "caseStudies.hive.title",
+    Body: HiveDetails,
+    tags: ["React", "Ionic/Capacitor", "Nx", "Theming", "Feature flags", "i18n"],
+    metrics: [
+      {
+        icon: <TrendingUp className="h-6 w-6" strokeWidth={1.75} />,
+        labelKey: "caseStudies.hive.stat1.label",
+        valueKey: "caseStudies.hive.stat1.value",
+      },
+      {
+        icon: <Rocket className="h-6 w-6" strokeWidth={1.75} />,
+        labelKey: "caseStudies.hive.stat2.label",
+        valueKey: "caseStudies.hive.stat2.value",
+      },
+    ],
+  },
+  charts: {
+    titleKey: "caseStudies.charts.title",
+    Body: ChartsDetails,
+    tags: ["React", "Performance", "Mobile", "UX", "Optimization"],
+  },
+  nx: {
+    titleKey: "caseStudies.nx.title",
+    Body: NxDetails,
+    tags: ["Nx", "TypeScript", "Architecture", "DX", "Monorepo", "Governance"],
+  },
+  bilingue: {
+    titleKey: "caseStudies.bilingue.title",
+    Body: BilingueDetails,
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "i18n (DE · FR · EN)", "Resend"],
+  },
 }
 
 // Order of the shared row below the featured Hivepower story.
@@ -75,7 +112,7 @@ export default function CaseStudies() {
       <section
         id="case-studies"
         aria-labelledby="case-studies-title"
-        className="relative py-20 sm:py-28"
+        className="relative"
       >
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
@@ -159,7 +196,17 @@ export default function CaseStudies() {
         </div>
       </section>
 
-      <Modal isOpen={open !== null} onClose={close} title={open ? t(open.titleKey) : ""}>
+      <Modal
+        isOpen={open !== null}
+        onClose={close}
+        title={open ? t(open.titleKey) : ""}
+        eyebrow={t("caseStudies.modal.label")}
+        closeLabel={t("caseStudies.modal.close")}
+        tags={open?.tags}
+        metrics={open?.metrics?.map(
+          (m): ModalMetric => ({ icon: m.icon, label: t(m.labelKey), value: t(m.valueKey) })
+        )}
+      >
         {open && <open.Body />}
       </Modal>
     </>

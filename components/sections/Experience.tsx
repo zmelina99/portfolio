@@ -26,7 +26,7 @@ export default function Experience() {
   const { t } = useLanguage();
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="experience" aria-labelledby="experience-title" className="relative overflow-hidden ">
       {/* Atmosphere: soft filtered light and sea-glass / lavender tones at the edges */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="uw-section-glow absolute inset-0" />

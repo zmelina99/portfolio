@@ -13,7 +13,7 @@ export default function Passions() {
   const { t } = useLanguage();
 
   return (
-    <section id="passions" aria-labelledby="passions-title" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="passions" aria-labelledby="passions-title" className="relative overflow-hidden ">
       <div className="uw-section-glow pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-x-16 lg:px-8 [grid-template-areas:'head'_'video'_'more'] lg:[grid-template-areas:'video_head'_'video_more']">

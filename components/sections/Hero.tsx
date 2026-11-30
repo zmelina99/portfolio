@@ -39,9 +39,14 @@ export default function Hero() {
           </p>
 
           {/* Description - improved readability */}
-          <p className="text-base sm:text-base text-[var(--uw-body)] max-w-2xl mx-auto leading-relaxed pt-2">
-            {t("hero.subtitle")}
-          </p>
+          <div
+            className="mx-auto w-full max-w-[65ch] pt-3 space-y-[18px] text-left text-base md:text-[17px] lg:text-[18px] leading-[1.6] text-[var(--uw-ink)]"
+            style={{ textShadow: "0 0 14px rgba(255,255,255,0.55)" }}
+          >
+            <p>{t("hero.subtitle1")}</p>
+            <p>{t("hero.subtitle2")}</p>
+            <p className="font-medium">{t("hero.subtitle3")}</p>
+          </div>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
