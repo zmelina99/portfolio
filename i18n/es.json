@@ -248,6 +248,8 @@
   "contact.message": "Mensaje",
   "contact.send": "Enviar Mensaje",
   "contact.success": "Gracias por tu mensaje. Te respondo pronto.",
+  "contact.sending": "Enviando…",
+  "contact.error": "Algo salió mal y tu mensaje no se envió. Inténtalo de nuevo o escríbeme directamente.",
   "contact.namePlaceholder": "Tu nombre",
   "contact.emailPlaceholder": "tu.correo@ejemplo.com",
   "contact.messagePlaceholder": "Cuéntame sobre el rol o el proyecto",

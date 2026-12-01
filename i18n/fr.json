@@ -248,6 +248,8 @@
   "contact.message": "Message",
   "contact.send": "Envoyer le message",
   "contact.success": "Merci pour votre message. Je vous réponds bientôt.",
+  "contact.sending": "Envoi…",
+  "contact.error": "Une erreur s'est produite et votre message n'a pas été envoyé. Réessayez ou écrivez-moi directement.",
   "contact.namePlaceholder": "Votre nom",
   "contact.emailPlaceholder": "votre.email@exemple.com",
   "contact.messagePlaceholder": "Parlez-moi du poste ou du projet",

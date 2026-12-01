@@ -19,7 +19,7 @@ const SOCIAL = [
     external: true,
   },
   {
-    href: "mailto:zmelina@gmail.com",
+    href: "mailto:zmelina99@gmail.com",
     label: "Email",
     Icon: Mail,
     external: false,

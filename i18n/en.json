@@ -248,6 +248,8 @@
   "contact.message": "Message",
   "contact.send": "Send Message",
   "contact.success": "Thanks for your message. I'll get back to you soon.",
+  "contact.sending": "Sending…",
+  "contact.error": "Something went wrong and your message wasn't sent. Please try again or email me directly.",
   "contact.namePlaceholder": "Your name",
   "contact.emailPlaceholder": "your.email@example.com",
   "contact.messagePlaceholder": "Tell me about the role or project",

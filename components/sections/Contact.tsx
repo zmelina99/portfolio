@@ -4,7 +4,8 @@ import { ArrowRight, Send } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { useLanguage } from "@/components/lang/LanguageProvider";
 
-const EMAIL = "zmelina@gmail.com";
+const EMAIL = "zmelina99@gmail.com";
+const FORM_RECIPIENT = EMAIL;
 
 // A few slow bubbles in the outer margins (same classes as the page scene,
 // so they hold still when motion is reduced).
@@ -26,13 +27,33 @@ export default function Contact() {
     message: "",
   });
 
-  // Submission behaviour is unchanged from the previous version.
-  const handleSubmit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  // Messages are delivered to FORM_RECIPIENT by FormSubmit (formsubmit.co).
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
-    alert(t("contact.success"));
-    setFormData({ name: "", email: "", message: "" });
+    const honey = new FormData(e.currentTarget).get("_honey");
+    setStatus("sending");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${FORM_RECIPIENT}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          _subject: `Portfolio message from ${formData.name}`,
+          _replyto: formData.email,
+          _template: "table",
+          _honey: honey ?? "",
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || (data && String(data.success) === "false")) throw new Error(data?.message || res.statusText);
+      setStatus("success");
+      setFormData({ name: "", email: "", message: "" });
+    } catch (err) {
+      console.error("Contact form failed:", err);
+      setStatus("error");
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -133,13 +154,22 @@ export default function Contact() {
             />
           </div>
 
+          {/* Spam trap: hidden from people, bots tend to fill it in. */}
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
           <button
             type="submit"
-            className="uw-btn uw-btn--ivory-outline w-full"
+            disabled={status === "sending"}
+            className="uw-btn uw-btn--ivory-outline w-full disabled:cursor-wait disabled:opacity-70"
           >
             <Send aria-hidden="true" />
-            {t("contact.send")}
+            {status === "sending" ? t("contact.sending") : t("contact.send")}
           </button>
+
+          <p role="status" aria-live="polite" className="min-h-[1.25rem] text-sm text-[var(--deep-ivory)]">
+            {status === "success" && t("contact.success")}
+            {status === "error" && t("contact.error")}
+          </p>
         </form>
       </div>
     </section>
