@@ -83,7 +83,7 @@
 
   "caseStudies.nx.title": "Audit du monorepo Nx",
   "caseStudies.nx.subtitle": "Une revue complète d'un gros monorepo, avec un plan pour le remettre en ordre.",
-  "caseStudies.nx.problem": "Plus de 200 projets, des patterns incohérents et des dépendances circulaires",
+  "caseStudies.nx.problem": "Plus de 20 projets, des patterns incohérents et des dépendances circulaires",
   "caseStudies.nx.actions": "J'ai audité l'architecture, rédigé un plan de migration et fixé des règles pour faire évoluer le repo",
   "caseStudies.nx.impact": "Des builds 50% plus rapides, une meilleure expérience pour l'équipe et une structure qui tient pour plus de 20 développeurs",
 
@@ -126,7 +126,7 @@
   "caseStudies.charts.visualLabel": "Données illustratives",
   "caseStudies.charts.sliderLabel": "Graphique d'exemple : déplacez le point mis en évidence",
   "caseStudies.charts.visualHint": "Parcourez le graphique, ou sélectionnez-le et utilisez les flèches du clavier, pour déplacer le repère.",
-  "caseStudies.nx.headline": "Au cœur d'un monorepo Nx de plus de 200 projets",
+  "caseStudies.nx.headline": "Au cœur d'un monorepo Nx de plus de 20 projets",
   "caseStudies.nx.summary": "J'ai audité l'architecture, rédigé un plan de migration et fixé des règles pour l'évolution du dépôt. Les builds sont devenus 50 % plus rapides, avec une structure adaptée à plus de 20 développeurs.",
   "caseStudies.nx.visualLabel": "Graphe simplifié · illustratif",
   "caseStudies.nx.visualHint": "Les flèches vont de chaque projet vers les bibliothèques dont il dépend.",
