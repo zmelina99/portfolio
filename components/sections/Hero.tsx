@@ -53,9 +53,6 @@ export default function Hero() {
             <span>Meli</span>
           </h1>
           <p className="hero-role mt-2 sm:mt-3">{t("hero.roleLabel")}</p>
-
-          <p className="hero-tagline mt-3 sm:mt-4">{t("hero.title")}</p>
-
           <div className="type-lead mt-5 max-w-[34rem] space-y-4 text-[var(--uw-ink)]">
             <p>{t("hero.subtitle1")}</p>
             <p>{t("hero.subtitle2")}</p>
