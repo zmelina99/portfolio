@@ -32,9 +32,8 @@ export default function Hero() {
   return (
     <section
       id="home"
-      // No fixed height: the copy sets it, so on taller desktops the Case
-      // Studies heading and the start of Hive Power share the first screen,
-      // and shorter screens or longer languages simply grow.
+      // No fixed height: the full intro sets it, so the hero grows with
+      // longer languages and narrower screens.
       className="relative overflow-hidden"
     >
       {/* A soft, pale wash behind the copy column keeps contrast steady over
@@ -57,9 +56,11 @@ export default function Hero() {
 
           <p className="hero-tagline mt-3 sm:mt-4">{t("hero.title")}</p>
 
-          <p className="type-lead mt-5 max-w-[34rem] text-[var(--uw-ink)]">
-            {t("hero.subtitle1")}
-          </p>
+          <div className="type-lead mt-5 max-w-[34rem] space-y-4 text-[var(--uw-ink)]">
+            <p>{t("hero.subtitle1")}</p>
+            <p>{t("hero.subtitle2")}</p>
+            <p className="font-medium">{t("hero.subtitle3")}</p>
+          </div>
 
           {/* Primary action leads; the secondary and the social links follow quietly */}
           <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3">

@@ -67,9 +67,7 @@ export default function Contact() {
           >
             {t("contact.title")}
           </h2>
-          {/* Lead-in moved here from the hero, wording unchanged */}
-          <p className="type-lead mt-5 max-w-[46ch] font-medium !text-[var(--deep-ivory)]">{t("hero.subtitle3")}</p>
-          <p className="type-lead mt-3 max-w-[46ch] !text-[var(--deep-ivory-soft)]">{t("contact.description")}</p>
+          <p className="type-lead mt-5 max-w-[46ch] !text-[var(--deep-ivory-soft)]">{t("contact.description")}</p>
           <a
             href={`mailto:${EMAIL}`}
             className="uw-btn uw-btn--ivory mt-8"

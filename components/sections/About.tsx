@@ -50,8 +50,6 @@ export default function About() {
           <div className="type-lead mt-6 max-w-[46ch] space-y-4">
             <p>{t("about.body1")}</p>
             <p>{t("about.body2")}</p>
-            {/* Moved here from the hero, wording unchanged */}
-            <p>{t("hero.subtitle2")}</p>
           </div>
         </div>
 
