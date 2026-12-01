@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Github, Linkedin, Mail, ArrowDown } from "lucide-react";
 import { useLanguage } from "@/components/lang/LanguageProvider";
 import { scrollToSection } from "@/lib/utils";
@@ -31,9 +32,10 @@ export default function Hero() {
   return (
     <section
       id="home"
-      // Capped height: on tall desktops the Case Studies heading peeks into
-      // the first screen; on shorter screens the copy sets the height.
-      className="relative flex min-h-[min(100svh,52rem)] items-center overflow-hidden"
+      // No fixed height: the copy sets it, so on taller desktops the Case
+      // Studies heading and the start of Hive Power share the first screen,
+      // and shorter screens or longer languages simply grow.
+      className="relative overflow-hidden"
     >
       {/* A soft, pale wash behind the copy column keeps contrast steady over
           the moving surface; the right side stays open water. */}
@@ -43,9 +45,9 @@ export default function Hero() {
       />
 
       {/* Same container and gutters as Case Studies, so both share one left edge */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-12 pt-28 sm:px-6 sm:pb-14 sm:pt-32 lg:px-8 lg:pt-36">
-        <div className="hero-copy max-w-[40rem] animate-fade-in">
-          <p className="text-lg leading-snug text-[var(--uw-body)] sm:text-xl">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl px-4 pb-6 pt-24 sm:px-6 sm:pt-28 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] lg:items-center lg:gap-x-12 lg:px-8 lg:pb-2 lg:pt-28">
+        <div className="hero-copy animate-fade-in">
+          <p className="text-lg leading-snug text-[var(--uw-body)] sm:text-xl lg:text-[1.625rem]">
             {t("hero.greeting")} 👋
           </p>
           <h1 className="hero-name mt-1">
@@ -53,18 +55,14 @@ export default function Hero() {
           </h1>
           <p className="hero-role mt-2 sm:mt-3">{t("hero.roleLabel")}</p>
 
-          <p className="mt-6 font-serif text-xl italic leading-snug text-[#0A4E54] [text-wrap:balance] sm:text-[1.375rem]">
-            {t("hero.title")}
+          <p className="hero-tagline mt-3 sm:mt-4">{t("hero.title")}</p>
+
+          <p className="type-lead mt-5 max-w-[34rem] text-[var(--uw-ink)]">
+            {t("hero.subtitle1")}
           </p>
 
-          <div className="type-lead mt-5 max-w-[34rem] space-y-4 text-[var(--uw-ink)]">
-            <p>{t("hero.subtitle1")}</p>
-            <p>{t("hero.subtitle2")}</p>
-            <p className="font-medium">{t("hero.subtitle3")}</p>
-          </div>
-
           {/* Primary action leads; the secondary and the social links follow quietly */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3">
+          <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3">
             <button
               type="button"
               onClick={() => scrollToSection("case-studies")}
@@ -80,7 +78,9 @@ export default function Hero() {
             >
               {t("hero.cta.contact")}
             </button>
-            <div className="-ml-1 flex items-center sm:ml-1 sm:border-l sm:border-[var(--uw-line)] sm:pl-2">
+            {/* No divider: in longer languages this group wraps under the
+                buttons, where a leading rule would look stray */}
+            <div className="-ml-2 flex items-center">
               {SOCIAL.map(({ href, label, Icon, external }) => (
                 <a
                   key={href}
@@ -95,6 +95,22 @@ export default function Hero() {
                 </a>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Decorative: the whale shark swims in from the open water on the
+            right, head towards the copy. Below the actions on smaller screens. */}
+        <div className="hero-shark" aria-hidden="true">
+          <div className="hero-shark-swim">
+            <Image
+              src="/hero/whale-shark.webp"
+              alt=""
+              width={1400}
+              height={700}
+              priority
+              sizes="(min-width: 1024px) 720px, (min-width: 640px) 560px, 100vw"
+              className="hero-shark-img"
+            />
           </div>
         </div>
       </div>

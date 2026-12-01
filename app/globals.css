@@ -860,7 +860,7 @@ html {
 .hero-name {
   font-family: var(--font-playfair), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(4rem, 2.9rem + 4.7vw, 6.75rem); /* 64 → 108px */
+  font-size: clamp(4.25rem, 2.6rem + 6vw, 8.5rem); /* 68 → 136px */
   line-height: 0.95;
   letter-spacing: -0.03em;
   color: var(--uw-ink);
@@ -875,6 +875,71 @@ html {
   letter-spacing: -0.012em;
   color: #0A4E54;
   text-wrap: balance;
+}
+
+/* Tagline: the display serif in italic, a step below the role */
+.hero-tagline {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.75rem); /* 20 → 28px */
+  line-height: 1.3;
+  color: #0A4E54;
+  text-wrap: balance;
+}
+
+/* Whale shark. Phones and tablets: a shallow band below the actions,
+   bleeding off the right edge (the section clips it, so no sideways
+   scroll). Desktop: the open-water column, a touch below the name. */
+.hero-shark {
+  position: relative;
+  margin-top: 0.75rem;
+  margin-right: -8%;
+  margin-left: auto;
+  width: min(88%, 30rem);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-shark-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Submerged: a little less saturation and contrast, nudged towards the
+     water's aqua, and the far-off tail fades into the water. */
+  filter: saturate(0.86) contrast(0.94) brightness(1.04) hue-rotate(-6deg);
+  opacity: 0.94;
+  -webkit-mask-image: linear-gradient(to right, #000 52%, rgba(0, 0, 0, 0.62) 100%);
+  mask-image: linear-gradient(to right, #000 52%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+@media (min-width: 1024px) {
+  .hero-shark {
+    margin: 0;
+    margin-top: 5.5rem; /* sits a little below the name */
+    margin-right: 0; /* keep the tail inside the gutter, clear of the depth rail */
+    width: 116%;
+    max-width: none;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-shark {
+    margin-right: -10%;
+    width: 120%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-shark-swim {
+    animation: hero-glide 11s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes hero-glide {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(-10px, 6px, 0) rotate(-0.6deg); }
 }
 
 /* Editorial pieces */

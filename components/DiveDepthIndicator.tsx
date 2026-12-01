@@ -59,9 +59,10 @@ export default function DiveDepthIndicator() {
           <div className="text-[10px] font-medium leading-none opacity-80">
             {t("depthMeter.depth")}
           </div>
-          <div className="flex flex-col items-center leading-none">
-            <span className="font-serif text-base tabular-nums">{depth}</span>
-            <span className="mt-0.5 text-[10px] opacity-75">m</span>
+          {/* "0 m" on one line */}
+          <div className="whitespace-nowrap leading-none">
+            <span className="font-serif text-base tabular-nums">{depth}</span>{" "}
+            <span className="text-[10px] opacity-75">m</span>
           </div>
 
           {/* Visual depth bar */}
