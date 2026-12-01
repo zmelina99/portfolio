@@ -35,58 +35,56 @@ export default function DiveDepthIndicator() {
 
   return (
     <>
-      {/* Compact rail for narrow screens: sits inside the 16px page gutter,
+      {/* Hairline rail for narrower screens: inside the 16px page gutter,
           below the fixed header, so it never covers content or controls. */}
       <div
-        className="xl:hidden fixed right-1 top-20 bottom-6 w-[3px] z-40 rounded-full bg-[rgba(10,74,82,0.14)] pointer-events-none overflow-hidden"
+        className="min-[1400px]:hidden fixed right-[3px] top-20 bottom-6 w-[2px] z-40 rounded-full bg-[rgba(10,74,82,0.1)] pointer-events-none overflow-hidden"
         aria-hidden="true"
       >
         <div
-          className="absolute top-0 w-full rounded-full bg-gradient-to-b from-[#13858A] to-[#0A4E54] transition-[height] duration-150"
+          className="absolute top-0 w-full rounded-full bg-[#13858A]/70 transition-[height] duration-150"
           style={{ height: fill }}
         />
       </div>
 
-      {/* Full gauge only where the page has side margin to hold it (≥1280px). */}
+      {/* Slim gauge only where the page has side margin to hold it (≥1400px:
+          the 1152px content column leaves ~124px on each side). A muted
+          glass panel reads on both the pale water and the deep Contact. */}
       <div
-        className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:block pointer-events-none"
+        className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden min-[1400px]:block pointer-events-none"
         role="img"
         aria-label={`${t("depthMeter.depth")}: ${depth}m`}
       >
-        <div className="card-standard px-3 py-4">
-          <div className="flex flex-col items-center gap-2">
-            <div className="text-[10px] text-[var(--uw-link)] font-serif uppercase tracking-wider">
-              {t("depthMeter.depth")}
-            </div>
-            <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold text-[var(--uw-ink)] font-serif tabular-nums">
-                {depth}
-              </span>
-              <span className="text-sm text-[var(--uw-link)] font-serif">m</span>
-            </div>
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-white/15 bg-[rgba(8,52,60,0.32)] px-1.5 py-3 text-[#E3F4F2] shadow-[0_8px_20px_-12px_rgba(4,30,36,0.5)] backdrop-blur-md">
+          <div className="text-[10px] font-medium leading-none opacity-80">
+            {t("depthMeter.depth")}
+          </div>
+          <div className="flex flex-col items-center leading-none">
+            <span className="font-serif text-base tabular-nums">{depth}</span>
+            <span className="mt-0.5 text-[10px] opacity-75">m</span>
+          </div>
 
-            {/* Visual depth bar */}
-            <div className="w-2 h-32 bg-[rgba(10,74,82,0.10)] rounded-full overflow-hidden relative border border-[rgba(10,74,82,0.18)]">
-              <div
-                className="absolute bottom-0 w-full bg-gradient-to-t from-[#0A4E54] to-[#13858A] transition-[height] duration-300 rounded-full"
-                style={{ height: fill }}
-              />
-            </div>
+          {/* Visual depth bar */}
+          <div className="relative h-24 w-[3px] overflow-hidden rounded-full bg-white/15">
+            <div
+              className="absolute top-0 w-full rounded-full bg-[#9FE3DC] transition-[height] duration-300"
+              style={{ height: fill }}
+            />
+          </div>
 
-            {/* Depth indicators */}
-            <div className="flex flex-col gap-1 text-xs text-[var(--uw-muted)] font-serif">
-              <div className="flex items-center gap-1">
-                <div className="w-1 h-1 rounded-full bg-[#009293]" />
-                <span>{t("depthMeter.surface")}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="w-1 h-1 rounded-full bg-[#00787A]" />
-                <span>20m</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="w-1 h-1 rounded-full bg-[#F8A58E]" />
-                <span>40m</span>
-              </div>
+          {/* Depth indicators */}
+          <div className="flex flex-col gap-0.5 text-[9px] leading-tight opacity-75">
+            <div className="flex items-center gap-1">
+              <div className="h-1 w-1 rounded-full bg-[#9FE3DC]" />
+              <span>{t("depthMeter.surface")}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="h-1 w-1 rounded-full bg-[#4DCCCC]" />
+              <span>20m</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="h-1 w-1 rounded-full bg-[#F8A58E]" />
+              <span>40m</span>
             </div>
           </div>
         </div>

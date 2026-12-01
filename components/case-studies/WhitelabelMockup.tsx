@@ -62,7 +62,7 @@ function Phone({ theme, title, period }: { theme: Theme; title: string; period: 
         </div>
         {/* card */}
         <div className="mx-1.5 rounded-t-xl bg-[#F7F9F8] px-3 pb-10 pt-5 sm:mx-2 sm:px-4">
-          <p className="font-serif text-base leading-tight sm:text-xl text-[#162126]">{title}</p>
+          <p className="font-serif text-[15px] leading-tight text-[#162126] hyphens-auto [overflow-wrap:anywhere] sm:text-xl">{title}</p>
           <p className="mt-1.5 text-[11px] leading-none text-[#56656B]">{period}</p>
           <div className="mt-6 flex h-24 items-end gap-[3px]">
             {BARS.map((h, i) => (

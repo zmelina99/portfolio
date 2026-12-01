@@ -38,13 +38,14 @@ const BUBBLES: Bubble[] = [
   { x: "93%", size: 11, dur: 22, delay: -17, drift: 12, sway: 6.2, rest: "90%" },
 ];
 
-// Shafts fan out from a sun just left of centre, like the mockup.
+// Shafts fan out from a sun right of centre, filling the open water beside
+// the hero copy (which sits on the left edge).
 const RAYS = [
-  { left: "20%", width: 120, rotate: 24, dur: 17, delay: -3, opacity: 0.75 },
-  { left: "29%", width: 70, rotate: 13, dur: 21, delay: -11, opacity: 0.6 },
-  { left: "37%", width: 150, rotate: 3, dur: 19, delay: -7, opacity: 0.7 },
-  { left: "46%", width: 90, rotate: -9, dur: 23, delay: -15, opacity: 0.5 },
-  { left: "55%", width: 64, rotate: -20, dur: 18, delay: -5, opacity: 0.42 },
+  { left: "56%", width: 120, rotate: 22, dur: 17, delay: -3, opacity: 0.75 },
+  { left: "66%", width: 150, rotate: 8, dur: 19, delay: -7, opacity: 0.7 },
+  { left: "74%", width: 70, rotate: -4, dur: 21, delay: -11, opacity: 0.6 },
+  { left: "82%", width: 90, rotate: -13, dur: 23, delay: -15, opacity: 0.5 },
+  { left: "90%", width: 64, rotate: -22, dur: 18, delay: -5, opacity: 0.42 },
 ];
 
 function Ripples({ id, seed, baseFrequency }: { id: string; seed: number; baseFrequency: string }) {

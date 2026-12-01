@@ -78,9 +78,12 @@ export function Modal({
       }
     }
 
-    const previousOverflow = document.body.style.overflow
+    // Lock the page behind the dialog. The root reserves its scrollbar gutter
+    // (scrollbar-gutter: stable in globals.css), so nothing shifts sideways.
+    const root = document.documentElement
+    const previousOverflow = root.style.overflow
     document.addEventListener("keydown", handleKeyDown)
-    document.body.style.overflow = "hidden"
+    root.style.overflow = "hidden"
     // Trigger animation after mount
     const timer = setTimeout(() => setIsVisible(true), 10)
     closeRef.current?.focus()
@@ -88,8 +91,8 @@ export function Modal({
     return () => {
       clearTimeout(timer)
       document.removeEventListener("keydown", handleKeyDown)
-      document.body.style.overflow = previousOverflow
-      opener?.focus?.()
+      root.style.overflow = previousOverflow
+      opener?.focus?.({ preventScroll: true })
     }
   }, [isOpen])
 
@@ -113,7 +116,7 @@ export function Modal({
           aria-modal="true"
           aria-labelledby={titleId}
           className={cn(
-            "pointer-events-auto relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[#F6FCFB]",
+            "pointer-events-auto relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[#FBFEFD]",
             "h-[calc(100dvh-1rem)] sm:h-auto sm:max-h-[88vh]",
             "shadow-[0_24px_60px_-20px_rgba(4,28,36,0.55)]",
             "transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
@@ -123,35 +126,35 @@ export function Modal({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <header className="relative shrink-0 bg-gradient-to-br from-[#06303A] via-[#0A4E54] to-[#13858A] px-5 pb-6 pt-6 text-white sm:px-9 sm:pb-8 sm:pt-8">
+          <header className="relative shrink-0 bg-gradient-to-br from-[#06303A] via-[#0A4E54] to-[#13858A] px-5 pb-5 pt-5 text-white sm:px-9 sm:pb-6 sm:pt-7">
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 rounded-full p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-5 sm:top-5"
+              className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-inset ring-white/30 transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5 sm:top-5"
               aria-label={closeLabel}
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
             {eyebrow && (
-              <p className="pr-10 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9FE3DF]">
+              <p className="uw-label pr-12 !text-[#A8E6E1]">
                 {eyebrow}
               </p>
             )}
             <h2
               id={titleId}
-              className="mt-2 max-w-[28ch] pr-10 font-[family-name:var(--font-playfair)] text-[1.65rem] font-semibold leading-tight text-white sm:text-4xl"
+              className="type-title mt-1.5 max-w-[30ch] pr-12 !text-white sm:!text-[2rem]"
             >
               {title}
             </h2>
 
             {tags && tags.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+              <ul className="mt-3.5 flex flex-wrap gap-x-1.5 gap-y-1.5" aria-label="Technologies">
                 {tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-full bg-white/12 px-3 py-1 text-xs font-medium text-[#DDF6F3] ring-1 ring-inset ring-white/20"
+                    className="rounded-full px-2.5 py-0.5 text-xs text-[#CDEDEA] ring-1 ring-inset ring-white/20"
                   >
                     {tag}
                   </li>
@@ -169,19 +172,15 @@ export function Modal({
                     <span className="text-[#00787A]" aria-hidden="true">
                       {m.icon}
                     </span>
-                    <div>
-                      <dt className="text-xs font-medium uppercase tracking-wider text-[var(--uw-muted)]">
-                        {m.label}
-                      </dt>
-                      <dd className="mt-0.5 font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[var(--uw-ink)]">
-                        {m.value}
-                      </dd>
+                    <div className="flex flex-col">
+                      <dt className="uw-label order-last mt-1.5">{m.label}</dt>
+                      <dd className="uw-metric text-[clamp(1.75rem,1.5rem+1vw,2.25rem)]">{m.value}</dd>
                     </div>
                   </div>
                 ))}
               </dl>
             )}
-            <div className="px-5 py-7 sm:px-9 sm:py-9">{children}</div>
+            <div className="px-5 py-8 sm:px-9 sm:py-10">{children}</div>
           </div>
         </div>
       </div>

@@ -15,7 +15,7 @@ export default function About() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="about" aria-labelledby="about-title" className="uw-section relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="uw-section-glow absolute inset-0" />
         <div className="uw-rays uw-rays--local">
@@ -40,14 +40,14 @@ export default function About() {
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-8">
         <div>
-          <p className="font-serif text-lg italic text-[var(--uw-ink)] sm:text-xl">{t("about.title")}</p>
+          <p className="type-kicker">{t("about.title")}</p>
           <h2
             id="about-title"
-            className="mt-4 font-serif text-4xl font-normal leading-[1.06] tracking-[-0.015em] text-[var(--uw-ink)] sm:text-5xl lg:text-[3.5rem]"
+            className="type-display mt-3"
           >
             {t("about.headline")}
           </h2>
-          <div className="mt-7 max-w-md space-y-5 text-lg leading-relaxed text-[var(--uw-body)]">
+          <div className="type-lead mt-6 max-w-[46ch] space-y-4">
             <p>{t("about.body1")}</p>
             <p>{t("about.body2")}</p>
           </div>
@@ -66,7 +66,7 @@ export default function About() {
               className="object-cover object-[64%_50%] sm:object-center"
             />
           </div>
-          <figcaption className="mt-3 font-serif text-sm italic text-[var(--uw-muted)]">
+          <figcaption className="uw-caption mt-3">
             {t("about.caption")}
           </figcaption>
         </figure>

@@ -9,6 +9,7 @@ import ResponsiveChart from "@/components/case-studies/ResponsiveChart"
 import DependencyGraph from "@/components/case-studies/DependencyGraph"
 import BilingueVisual from "@/components/case-studies/BilingueVisual"
 import { BilingueDetails, ChartsDetails, HiveDetails, NxDetails } from "@/components/case-studies/CaseStudyDetails"
+import type { Language } from "@/lib/langPref"
 
 type StudyId = "hive" | "charts" | "nx" | "bilingue"
 
@@ -91,9 +92,35 @@ const ROW: {
   },
 ]
 
+/**
+ * The result phrase already present in each summary, per language. It is
+ * styled in place (never rewritten); if a translation changes and the phrase
+ * is no longer found, the summary simply renders without emphasis.
+ */
+const RESULT_PHRASE: Partial<Record<StudyId, Record<Language, string>>> = {
+  charts: { en: "60fps on mobile", fr: "60 fps sur mobile", es: "60fps en móvil" },
+  nx: {
+    en: "Builds got 50% faster",
+    fr: "Les builds sont devenus 50 % plus rapides",
+    es: "Los builds fueron un 50% más rápidos",
+  },
+}
+
+function Emphasize({ text, phrase }: { text: string; phrase?: string }) {
+  const at = phrase ? text.indexOf(phrase) : -1
+  if (!phrase || at === -1) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, at)}
+      <strong className="uw-result">{phrase}</strong>
+      {text.slice(at + phrase.length)}
+    </>
+  )
+}
+
 function ReadMore({ label, context, onClick }: { label: string; context: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-haspopup="dialog" className="uw-link text-base sm:text-lg">
+    <button type="button" onClick={onClick} aria-haspopup="dialog" className="uw-link text-base sm:text-[1.0625rem]">
       {label}
       <span className="sr-only">: {context}</span>
       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -102,7 +129,7 @@ function ReadMore({ label, context, onClick }: { label: string; context: string;
 }
 
 export default function CaseStudies() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [openId, setOpenId] = useState<StudyId | null>(null)
   const close = useCallback(() => setOpenId(null), [])
   const open = openId ? DETAILS[openId] : null
@@ -112,18 +139,18 @@ export default function CaseStudies() {
       <section
         id="case-studies"
         aria-labelledby="case-studies-title"
-        className="relative"
+        className="uw-section relative"
       >
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <header className="max-w-3xl">
             <h2
               id="case-studies-title"
-              className="font-serif text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-[var(--uw-ink)] sm:text-7xl lg:text-[5.5rem]"
+              className="type-display"
             >
               {t("caseStudies.title")}
             </h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--uw-body)]">
+            <p className="type-lead mt-4 max-w-[52ch] [text-wrap:balance]">
               {t("caseStudies.description")}
             </p>
           </header>
@@ -132,13 +159,13 @@ export default function CaseStudies() {
           <article
             id="cs-hive"
             aria-labelledby="cs-hive-title"
-            className="scroll-mt-24 mt-14 grid gap-8 sm:mt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-14 [grid-template-areas:'head'_'visual'_'body'] lg:[grid-template-areas:'head_visual'_'body_visual']"
+            className="uw-stack scroll-mt-24 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-14 [grid-template-areas:'head'_'visual'_'body'] lg:[grid-template-areas:'head_visual'_'body_visual']"
           >
             <div className="[grid-area:head] self-end">
-              <p className="uw-label">{t("caseStudies.hive.kicker")}</p>
+              <p className="uw-label text-[#0A5A60]">{t("caseStudies.hive.kicker")}</p>
               <h3
                 id="cs-hive-title"
-                className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.015em] text-[var(--uw-ink)] sm:text-5xl"
+                className="type-feature mt-3"
               >
                 {t("caseStudies.hive.title")}
               </h3>
@@ -147,26 +174,25 @@ export default function CaseStudies() {
               <WhitelabelMockup />
             </div>
             <div className="[grid-area:body] self-start">
-              <p className="max-w-md text-lg leading-relaxed text-[var(--uw-body)]">
+              <p className="type-lead max-w-[46ch]">
                 {t("caseStudies.hive.summary")}
               </p>
-              <dl className="mt-6 flex gap-10 border-t border-[var(--uw-line)] pt-5">
-                <div>
-                  <dt className="uw-label">{t("caseStudies.hive.stat1.label")}</dt>
-                  <dd className="mt-1 font-serif text-3xl text-[var(--uw-ink)]">{t("caseStudies.hive.stat1.value")}</dd>
-                </div>
-                <div>
-                  <dt className="uw-label">{t("caseStudies.hive.stat2.label")}</dt>
-                  <dd className="mt-1 font-serif text-3xl text-[var(--uw-ink)]">{t("caseStudies.hive.stat2.value")}</dd>
-                </div>
+              {/* Results: value first so the numbers lead, label underneath */}
+              <dl className="mt-7 grid max-w-[30rem] grid-cols-2 gap-x-6 gap-y-2 border-t border-[var(--uw-line)] pt-6">
+                {(["stat1", "stat2"] as const).map((k) => (
+                  <div key={k} className="row-span-2 grid grid-rows-subgrid">
+                    <dt className="uw-label row-start-2">{t(`caseStudies.hive.${k}.label`)}</dt>
+                    <dd className="uw-metric row-start-1 self-end">{t(`caseStudies.hive.${k}.value`)}</dd>
+                  </div>
+                ))}
               </dl>
-              <div className="mt-7">
+              <div className="mt-8">
                 <ReadMore label={t("caseStudies.readMore")} context={t("caseStudies.hive.title")} onClick={() => setOpenId("hive")} />
               </div>
             </div>
           </article>
 
-          <hr className="my-16 border-0 border-t border-[var(--uw-line)] sm:my-20" />
+          <hr className="my-14 border-0 border-t border-[var(--uw-line)] sm:my-16" />
 
           {/* Three stories in one row: visual, eyebrow, title, summary, link.
               Each card spans five shared (subgrid) rows, so frames, titles and
@@ -176,18 +202,20 @@ export default function CaseStudies() {
               <article
                 key={id}
                 aria-labelledby={`cs-${id}-title`}
-                className="row-span-5 grid grid-rows-subgrid pb-16 last:pb-0 lg:pb-0"
+                className="row-span-5 grid grid-rows-subgrid content-start pb-14 last:pb-0 md:pb-14 lg:pb-0"
               >
                 <Visual />
-                <p className="uw-label mt-7">{t(eyebrowKey)}</p>
+                <p className="uw-label mt-6 text-[#0A5A60]">{t(eyebrowKey)}</p>
                 <h3
                   id={`cs-${id}-title`}
-                  className="mt-3 font-serif text-3xl font-normal leading-tight tracking-[-0.01em] text-[var(--uw-ink)] lg:text-[1.875rem]"
+                  className="type-title mt-2.5"
                 >
                   {t(titleKey)}
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-[var(--uw-body)]">{t(summaryKey)}</p>
-                <div className="mt-6 self-end">
+                <p className="type-body mt-3">
+                  <Emphasize text={t(summaryKey)} phrase={RESULT_PHRASE[id]?.[language]} />
+                </p>
+                <div className="mt-5 self-end">
                   <ReadMore label={t(linkKey)} context={t(titleKey)} onClick={() => setOpenId(id)} />
                 </div>
               </article>

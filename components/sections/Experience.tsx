@@ -15,7 +15,7 @@ const RAYS = [
 
 function Meta({ company, dates }: { company: string; dates: string }) {
   return (
-    <p className="uw-label text-[0.75rem] text-[var(--uw-ink)]">
+    <p className="uw-label text-[#0A5A60]">
       {company} <span aria-hidden="true">·</span>
       <span className="sr-only">,</span> <time>{dates}</time>
     </p>
@@ -26,7 +26,7 @@ export default function Experience() {
   const { t } = useLanguage();
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="relative overflow-hidden ">
+    <section id="experience" aria-labelledby="experience-title" className="uw-section relative overflow-hidden">
       {/* Atmosphere: soft filtered light and sea-glass / lavender tones at the edges */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="uw-section-glow absolute inset-0" />
@@ -53,7 +53,7 @@ export default function Experience() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <h2
           id="experience-title"
-          className="max-w-3xl font-serif text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-[var(--uw-ink)] sm:text-7xl lg:text-[5.5rem]"
+          className="type-display max-w-3xl"
         >
           {t("experience.heading")}
         </h2>
@@ -61,19 +61,19 @@ export default function Experience() {
         {/* Hive Power: the lead story */}
         <article
           aria-labelledby="xp-hive-title"
-          className="mt-14 grid items-center gap-10 sm:mt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14"
+          className="uw-stack grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14"
         >
           <div>
             <Meta company="Hive Power" dates={t("experience.hive.duration")} />
             <h3
               id="xp-hive-title"
-              className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.015em] text-[var(--uw-ink)] sm:text-5xl"
+              className="type-feature mt-3"
             >
               {t("experience.hive.headline")}
             </h3>
-            <p className="mt-5 text-base font-medium text-[var(--uw-ink)] sm:text-lg">{t("experience.hive.role")}</p>
-            <p className="mt-3 max-w-md text-lg leading-relaxed text-[var(--uw-body)]">{t("experience.hive.copy")}</p>
-            <a href="#cs-hive" className="uw-link mt-7 text-base sm:text-lg">
+            <p className="mt-4 text-base font-medium text-[var(--uw-ink)] sm:text-[1.0625rem]">{t("experience.hive.role")}</p>
+            <p className="type-lead mt-2 max-w-[46ch]">{t("experience.hive.copy")}</p>
+            <a href="#cs-hive" className="uw-link mt-6 text-base sm:text-[1.0625rem]">
               {t("experience.hive.link")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -81,7 +81,7 @@ export default function Experience() {
           <HiveGrowthIllustration />
         </article>
 
-        <hr className="my-16 border-0 border-t border-[var(--uw-line)] sm:my-20" />
+        <hr className="my-14 border-0 border-t border-[var(--uw-line)] sm:my-16" />
 
         {/* ClearMix: shorter, reversed */}
         <article
@@ -92,12 +92,12 @@ export default function Experience() {
             <Meta company="ClearMix" dates={t("experience.clearmix.duration")} />
             <h3
               id="xp-clearmix-title"
-              className="mt-4 font-serif text-3xl font-normal leading-tight tracking-[-0.01em] text-[var(--uw-ink)] sm:text-4xl"
+              className="type-title mt-3"
             >
               {t("experience.clearmix.headline")}
             </h3>
-            <p className="mt-4 text-base font-medium text-[var(--uw-ink)] sm:text-lg">{t("experience.clearmix.role")}</p>
-            <p className="mt-3 max-w-lg text-base leading-relaxed text-[var(--uw-body)] sm:text-lg">
+            <p className="mt-4 text-base font-medium text-[var(--uw-ink)] sm:text-[1.0625rem]">{t("experience.clearmix.role")}</p>
+            <p className="type-lead mt-2 max-w-[50ch]">
               {t("experience.clearmix.copy")}
             </p>
           </div>

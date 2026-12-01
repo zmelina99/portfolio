@@ -63,17 +63,17 @@ export default function Contact() {
         <div>
           <h2
             id="contact-title"
-            className="font-serif text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-[var(--deep-ivory)] sm:text-7xl"
+            className="type-display !text-[var(--deep-ivory)]"
           >
             {t("contact.title")}
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-[var(--deep-ivory-soft)]">{t("contact.description")}</p>
+          <p className="type-lead mt-5 max-w-[46ch] !text-[var(--deep-ivory-soft)]">{t("contact.description")}</p>
           <a
             href={`mailto:${EMAIL}`}
-            className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--deep-ivory)] px-7 py-3.5 text-lg font-medium text-[#082F38] shadow-lg shadow-black/20 transition-colors hover:bg-white"
+            className="uw-btn uw-btn--ivory mt-8"
           >
             {t("contact.emailMe")}
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowRight className="uw-btn-nudge-x" aria-hidden="true" />
           </a>
           <p className="mt-3 text-sm text-[var(--deep-ivory-soft)]">{EMAIL}</p>
         </div>
@@ -135,9 +135,9 @@ export default function Contact() {
 
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[rgba(244,239,227,0.45)] px-6 py-3 text-base font-medium text-[var(--deep-ivory)] transition-colors hover:bg-[rgba(244,239,227,0.1)]"
+            className="uw-btn uw-btn--ivory-outline w-full"
           >
-            <Send className="h-4 w-4" aria-hidden="true" />
+            <Send aria-hidden="true" />
             {t("contact.send")}
           </button>
         </form>

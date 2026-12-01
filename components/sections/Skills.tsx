@@ -23,7 +23,7 @@ export default function Skills() {
   const { t } = useLanguage();
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="skills" aria-labelledby="skills-title" className="uw-section relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="uw-section-glow absolute inset-0" />
         <div className="uw-rays uw-rays--local">
@@ -49,12 +49,12 @@ export default function Skills() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <h2
           id="skills-title"
-          className="max-w-4xl font-serif text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-[var(--uw-ink)] sm:text-7xl lg:text-[5.5rem]"
+          className="type-display max-w-3xl"
         >
           {t("skills.heading")}
         </h2>
 
-        <div className="relative mt-14 hidden aspect-[2000/667] overflow-hidden rounded-[8px] sm:mt-20 md:block">
+        <div className="uw-stack relative hidden aspect-[2000/667] overflow-hidden rounded-[8px] md:block">
           <Image
             src="/skills/workflow-strip.webp"
             alt={t("skills.artwork.alt")}
@@ -64,23 +64,23 @@ export default function Skills() {
           />
         </div>
 
-        <ol className="mt-14 grid gap-14 sm:mt-20 md:mt-8 md:grid-cols-3 md:gap-8 lg:gap-10">
+        <ol className="uw-stack grid gap-12 md:!mt-8 md:grid-cols-3 md:gap-8 lg:gap-10">
           {STAGES.map(({ key, image }) => (
             <li key={key} className="flex flex-col">
               <div className="relative aspect-[680/667] overflow-hidden rounded-[8px] md:hidden">
                 <Image src={image} alt={t(`skills.${key}.imageAlt`)} fill sizes="100vw" className="object-cover" />
               </div>
-              <h3 className="mt-6 md:mt-0 font-serif text-3xl font-normal leading-tight tracking-[-0.01em] text-[var(--uw-ink)] lg:text-[2rem]">
+              <h3 className="type-title mt-5 md:mt-0">
                 {t(`skills.${key}.title`)}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-[var(--uw-body)] sm:text-lg">{t(`skills.${key}.copy`)}</p>
-              <p className="mt-3 text-sm text-[var(--uw-muted)]">{t(`skills.${key}.tools`)}</p>
+              <p className="type-body mt-3">{t(`skills.${key}.copy`)}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--uw-muted)]">{t(`skills.${key}.tools`)}</p>
             </li>
           ))}
         </ol>
 
-        <p className="mt-16 border-t border-[var(--uw-line)] pt-6 text-sm text-[var(--uw-body)] sm:text-base">
-          <span className="uw-label mr-3 text-[var(--uw-ink)]">{t("skills.languages.title")}</span>
+        <p className="mt-14 border-t border-[var(--uw-line)] pt-6 text-sm text-[var(--uw-body)] sm:text-base">
+          <span className="uw-label mr-3 text-[#0A5A60]">{t("skills.languages.title")}</span>
           {t("skills.languages.content")}
         </p>
       </div>

@@ -7,9 +7,8 @@ import { useLanguage } from "@/components/lang/LanguageProvider";
 /** Detailed engineering write-ups, shown in the shared case study modal. */
 
 const code = "text-[#00787A] bg-[#009293]/10 px-1 py-0.5 rounded text-[0.9em]";
-const list =
-  "space-y-2.5 text-[15px] leading-[1.7] max-w-[65ch] list-disc pl-5 marker:text-[#13A5A8]";
-const para = "text-[15px] leading-[1.7] max-w-[65ch]";
+const list = "type-body space-y-2.5 max-w-[65ch] list-disc pl-5 marker:text-[#13A5A8]";
+const para = "type-body max-w-[65ch]";
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -32,7 +31,7 @@ function Rich({ text }: { text: string }) {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <div className="text-left text-[var(--uw-body)] divide-y divide-[rgba(10,74,82,0.12)] [&>*]:py-7 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+    <div className="text-left text-[var(--uw-body)] divide-y divide-[rgba(10,74,82,0.12)] [&>*]:py-8 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
       {children}
     </div>
   );
@@ -40,10 +39,21 @@ function Shell({ children }: { children: ReactNode }) {
 
 function Heading({ icon: Icon, children }: { icon: typeof Compass; children: ReactNode }) {
   return (
-    <h3 className="mb-3 flex items-center gap-2.5 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[var(--uw-ink)]">
+    <h3 className="mb-4 flex items-center gap-2.5 font-serif text-[1.375rem] font-normal leading-tight tracking-[-0.01em] text-[var(--uw-ink)] sm:text-2xl">
       <Icon className="h-5 w-5 shrink-0 text-[#00787A]" strokeWidth={1.75} aria-hidden="true" />
       {children}
     </h3>
+  );
+}
+
+/** The result of the story: a tinted panel so it stands out from the reading flow. */
+function ImpactSection({ children }: { children: ReactNode }) {
+  return (
+    <section>
+      <div className="rounded-xl border border-[rgba(19,133,138,0.2)] bg-[#E8F6F4] px-5 py-6 text-[var(--uw-ink)] shadow-[inset_3px_0_0_#13858A] sm:px-7 sm:py-7 [&_li]:text-[var(--uw-ink)] [&_p]:text-[var(--uw-ink)]">
+        {children}
+      </div>
+    </section>
   );
 }
 
@@ -64,14 +74,14 @@ export function HiveDetails() {
           <li>{t("caseStudies.hive.detail.built4")}</li>
         </ul>
       </section>
-      <section>
+      <ImpactSection>
         <Heading icon={TrendingUp}>{t("caseStudies.modal.impact")}</Heading>
         <ul className={list}>
           <li>{t("caseStudies.hive.detail.impact1")}</li>
           <li>{t("caseStudies.hive.detail.impact2")}</li>
           <li>{t("caseStudies.hive.detail.impact3")}</li>
         </ul>
-      </section>
+      </ImpactSection>
     </Shell>
   );
 }
@@ -114,12 +124,19 @@ export function ChartsDetails() {
       <section>
         <p className={para}>{t("caseStudies.charts.subtitle")}</p>
       </section>
-      {rows.map((row) => (
-        <section key={row.label}>
-          <Heading icon={row.icon}>{t(row.label)}</Heading>
-          <p className={para}>{t(row.text)}</p>
-        </section>
-      ))}
+      {rows.map((row) => {
+        const content = (
+          <>
+            <Heading icon={row.icon}>{t(row.label)}</Heading>
+            <p className={para}>{t(row.text)}</p>
+          </>
+        );
+        return row.icon === TrendingUp ? (
+          <ImpactSection key={row.label}>{content}</ImpactSection>
+        ) : (
+          <section key={row.label}>{content}</section>
+        );
+      })}
     </Shell>
   );
 }
@@ -133,10 +150,10 @@ export function NxDetails() {
       <dl className="grid gap-3 sm:grid-cols-3 text-sm">
         {(["problem", "actions", "impact"] as const).map((k) => (
           <div key={k} className="rounded-lg bg-[#E6F5F3] p-4">
-            <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00787A]">
+            <dt className="uw-label !text-[#0A5A60]">
               {t(`caseStudies.labels.${k}`)}
             </dt>
-            <dd className="mt-1.5 leading-relaxed text-[var(--uw-body)]">{t(`caseStudies.nx.${k}`)}</dd>
+            <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-[var(--uw-body)]">{t(`caseStudies.nx.${k}`)}</dd>
           </div>
         ))}
       </dl>
@@ -152,7 +169,7 @@ export function NxDetails() {
         <Heading icon={Search}>{t("caseStudies.modal.keyFindings")}</Heading>
         <div className="space-y-5">
           <div>
-            <h4 className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#00787A]">{t("caseStudies.nx.detail.g1.title")}</h4>
+            <h4 className="uw-label mb-2.5 !text-[#0A5A60]">{t("caseStudies.nx.detail.g1.title")}</h4>
             <ul className={list}>
               {range(5).map((j) => (
                 <li key={j}><Rich text={t(`caseStudies.nx.detail.g1.i${j + 1}`)} /></li>
@@ -160,7 +177,7 @@ export function NxDetails() {
             </ul>
           </div>
           <div>
-            <h4 className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#00787A]">{t("caseStudies.nx.detail.g2.title")}</h4>
+            <h4 className="uw-label mb-2.5 !text-[#0A5A60]">{t("caseStudies.nx.detail.g2.title")}</h4>
             <ul className={list}>
               {range(4).map((j) => (
                 <li key={j}><Rich text={t(`caseStudies.nx.detail.g2.i${j + 1}`)} /></li>
@@ -168,7 +185,7 @@ export function NxDetails() {
             </ul>
           </div>
           <div>
-            <h4 className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#00787A]">{t("caseStudies.nx.detail.g3.title")}</h4>
+            <h4 className="uw-label mb-2.5 !text-[#0A5A60]">{t("caseStudies.nx.detail.g3.title")}</h4>
             <ul className={list}>
               {range(3).map((j) => (
                 <li key={j}><Rich text={t(`caseStudies.nx.detail.g3.i${j + 1}`)} /></li>
@@ -176,7 +193,7 @@ export function NxDetails() {
             </ul>
           </div>
           <div>
-            <h4 className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#00787A]">{t("caseStudies.nx.detail.g4.title")}</h4>
+            <h4 className="uw-label mb-2.5 !text-[#0A5A60]">{t("caseStudies.nx.detail.g4.title")}</h4>
             <ul className={list}>
               {range(2).map((j) => (
                 <li key={j}><Rich text={t(`caseStudies.nx.detail.g4.i${j + 1}`)} /></li>
@@ -197,14 +214,14 @@ export function NxDetails() {
       </section>
 
       {/* Impact */}
-      <section>
+      <ImpactSection>
         <Heading icon={TrendingUp}>{t("caseStudies.modal.impact")}</Heading>
         <ul className={list}>
           {range(5).map((j) => (
             <li key={j}><Rich text={t(`caseStudies.nx.detail.impact${j + 1}`)} /></li>
           ))}
         </ul>
-      </section>
+      </ImpactSection>
 
       {/* Takeaway */}
       <section>
