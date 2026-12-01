@@ -5,9 +5,24 @@ import { useLanguage } from "@/components/lang/LanguageProvider";
 import { scrollToSection } from "@/lib/utils";
 
 const SOCIAL = [
-  { href: "https://github.com/zmelina99", label: "GitHub", Icon: Github, external: true },
-  { href: "https://www.linkedin.com/in/melina-zellweger-", label: "LinkedIn", Icon: Linkedin, external: true },
-  { href: "mailto:zmelina@gmail.com", label: "Email", Icon: Mail, external: false },
+  {
+    href: "https://github.com/zmelina99",
+    label: "GitHub",
+    Icon: Github,
+    external: true,
+  },
+  {
+    href: "https://www.linkedin.com/in/melina-zellweger-",
+    label: "LinkedIn",
+    Icon: Linkedin,
+    external: true,
+  },
+  {
+    href: "mailto:zmelina@gmail.com",
+    label: "Email",
+    Icon: Mail,
+    external: false,
+  },
 ];
 
 export default function Hero() {
@@ -22,7 +37,10 @@ export default function Hero() {
     >
       {/* A soft, pale wash behind the copy column keeps contrast steady over
           the moving surface; the right side stays open water. */}
-      <div className="hero-scrim pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div
+        className="hero-scrim pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
 
       {/* Same container and gutters as Case Studies, so both share one left edge */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-12 pt-28 sm:px-6 sm:pb-14 sm:pt-32 lg:px-8 lg:pt-36">
@@ -67,7 +85,9 @@ export default function Hero() {
                 <a
                   key={href}
                   href={href}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  {...(external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   aria-label={label}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--uw-link)] transition-colors duration-200 hover:bg-[#0A5A60]/10 hover:text-[var(--uw-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uw-link)]"
                 >
@@ -75,12 +95,6 @@ export default function Hero() {
                 </a>
               ))}
             </div>
-          </div>
-
-          {/* Scroll cue, on the same left edge as the copy */}
-          <div className="pointer-events-none mt-10 flex items-center gap-2 text-sm font-medium tracking-wide text-[var(--uw-link)] sm:mt-12">
-            <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
-            <span>{t("hero.cta.diveDeeper")}</span>
           </div>
         </div>
       </div>
